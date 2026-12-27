@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b4a1e">
+<title>Farmer Daju AI – Compost Health Monitor</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><svg class="logo"><use href="#i-sprout"/></svg><b data-i="appName"></b></div>
+  <nav id="nav"></nav>
+  <div class="motto"><svg class="logo"><use href="#i-sprout"/></svg><em data-i="motto"></em></div>
+</aside>
+<main>
+  <header>
+    <svg class="hlogo"><use href="#i-sprout"/></svg>
+    <div class="htitle"><h1 data-i="appName"></h1><p data-i="tagline"></p></div>
+    <select id="lang" aria-label="Language / भाषा"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ne">नेपाली</option></select>
+    <div class="mode" role="group" aria-label="Live / Demo"><button data-mode="live" data-i="live"></button><button data-mode="demo" data-i="demo"></button></div>
+    <div class="pill" id="pill"><i></i><span></span></div>
+    <div class="upd"><span data-i="lastUpdatedC"></span><b class="updText">—</b></div>
+    <button class="icon" id="refresh" aria-label="Refresh"><svg><use href="#i-refresh"/></svg></button>
+  </header>
+  <div id="demoBar" class="demobar"><span></span><button class="btn hidden" id="usb" data-i="connect"></button></div>
+  <div id="page"></div>
+</main>
+<button id="askFab" class="fab"><svg><use href="#i-chat"/></svg><span data-i="askDaju"></span></button>
+<div id="toast" role="status"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-sprout" viewBox="0 0 64 64"><path fill="#4caf2f" d="M31 40C30 24 20 14 4 14c1 16 12 24 27 22z"/><path fill="#6cc24a" d="M33 34C32 18 44 6 61 6c0 18-12 28-28 28z"/><path fill="none" stroke="#3d9a28" stroke-width="4" d="M32 60V30"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M9 4h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4zm3 5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm0 2a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><path fill="currentColor" d="M3 6h12v4l6-4v12l-6-4v4H3z"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path fill="currentColor" d="M3 11h4v10H3zm7-7h4v17h-4zm7 10h4v7h-4z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4a6 6 0 0 0-3 11v3h6v-3a6 6 0 0 0-3-11zM9 19h6v2H9zM11 0h2v3h-2zM1 9h3v2H1zm19 0h3v2h-3zM3 3l1.400-1.400L6.500 4 5 5zm16.600-1.400L21 3l-2 2-1.500-1z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.400"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor"><circle cx="12" cy="12" r="5" stroke-width="4"/><circle cx="12" cy="12" r="9" stroke-width="3" stroke-dasharray="3.500 3.570"/></g></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h18v14H9l-6 5z"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C9 3 4 9 5 16l-2 4 2 1 2-4c8 2 14-4 13-14z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M7 19a5 5 0 0 1 0-10 6 6 0 0 1 11.500 1.500A4.300 4.300 0 0 1 17.500 19z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" d="M20 10a8 8 0 0 0-14-4M4 14a8 8 0 0 0 14 4M5 2v5h5M19 22v-5h-5"/></symbol>
+<symbol id="i-temp" viewBox="0 0 24 24"><path fill="none" stroke="#f2660d" stroke-width="2" d="M9 14V4a3 3 0 0 1 6 0v10a5 5 0 1 1-6 0z"/><path stroke="#f2660d" stroke-width="2.500" d="M12 7v10"/><circle cx="12" cy="18" r="3" fill="#f2660d"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path fill="#1e93e4" d="M12 1C8 8 4 12 4 16a8 8 0 0 0 16 0c0-4-4-8-8-15z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#14861f"/><path fill="none" stroke="#fff" stroke-width="3" d="m6.500 12.500 3.500 3.500 7-8"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path fill="#f59e0b" d="M12 2 1 22h22z"/><path stroke="#fff" stroke-width="2.500" d="M12 9v6m0 2v2.500"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M5 11a7 7 0 0 0 14 0M12 18v4"/></symbol>
+<symbol id="i-speak" viewBox="0 0 24 24"><path fill="currentColor" d="M3 9h4l6-5v16l-6-5H3z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16 8a6 6 0 0 1 0 8m2-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.400" d="M3 3v18h18M6 15l4-5 3 3 6-7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="m10 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2zm9-2 1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></symbol>
+</svg>
+<script src="js/i18n.js"></script>
+<script src="js/health.js"></script>
+<script src="js/daju.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
